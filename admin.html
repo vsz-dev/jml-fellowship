@@ -36,11 +36,14 @@
     <div class="admin-tabs">
       <button class="admin-tab-btn active" data-panel="inspirationPanel">Inspiration</button>
       <button class="admin-tab-btn" data-panel="videosPanel">Videos</button>
+      <button class="admin-tab-btn" data-panel="prayerPanel">Prayer Points</button>
+      <button class="admin-tab-btn" data-panel="commentsPanel">Comments</button>
       <button class="admin-tab-btn" data-panel="wordPanel">Word of the Month</button>
       <button class="admin-tab-btn" data-panel="purposePanel">Purpose &amp; Vision</button>
       <button class="admin-tab-btn" data-panel="announcementPanel">Announcement</button>
       <button class="admin-tab-btn" data-panel="requestsPanel">Requests</button>
       <button class="admin-tab-btn" data-panel="signupsPanel">Sign-ups</button>
+      <button class="admin-tab-btn" data-panel="backupPanel">Backup</button>
     </div>
 
     <!-- INSPIRATION PANEL -->
@@ -76,11 +79,35 @@
           <label>Video file<input type="file" id="videoFile" accept="video/*"></label>
         </div>
         <button type="submit" class="btn btn-gold" id="videoSubmitBtn">Post video</button>
+        <button type="button" class="btn-outline-dark" id="videoCancelEditBtn" style="display:none;">Cancel edit</button>
         <p class="admin-note" id="videoNote"></p>
       </form>
 
       <h3 class="admin-subheading">Recently posted</h3>
       <div id="videosList" class="recent-list"></div>
+    </div>
+
+    <!-- PRAYER POINTS PANEL -->
+    <div class="admin-panel" id="prayerPanel">
+      <form id="prayerForm">
+        <label>Week of (the Sunday or start date)<input type="date" id="prayerWeekDate" required></label>
+        <label>Prayer points
+          <textarea id="prayerLines" rows="9" required placeholder="Write ONE prayer point per line.&#10;To add a scripture, put a | after the point, like this:&#10;Pray for our nation's leaders | 1 Timothy 2:1-2"></textarea>
+        </label>
+        <button type="submit" class="btn btn-gold" id="prayerSubmitBtn">Save prayer points</button>
+        <button type="button" class="btn-outline-dark" id="prayerCancelEditBtn" style="display:none;">Cancel edit</button>
+        <p class="admin-note" id="prayerNote"></p>
+      </form>
+
+      <h3 class="admin-subheading">Weeks posted</h3>
+      <div id="prayerWeeksList" class="recent-list"></div>
+    </div>
+
+    <!-- COMMENTS PANEL -->
+    <div class="admin-panel" id="commentsPanel">
+      <h3 class="admin-subheading">Comments from visitors</h3>
+      <p class="admin-note" style="margin-bottom:16px;">Newest first. Delete anything inappropriate or spam.</p>
+      <div id="commentsList" class="recent-list"></div>
     </div>
 
     <!-- WORD OF THE MONTH PANEL -->
@@ -125,7 +152,18 @@
     <!-- SIGN-UPS PANEL -->
     <div class="admin-panel" id="signupsPanel">
       <h3 class="admin-subheading">Join Fellowship sign-ups</h3>
+      <button type="button" class="btn-outline-dark" id="signupsCsvBtn" style="margin-bottom:16px;">Download all sign-ups (Excel/CSV)</button>
+      <p class="admin-note" id="signupsCsvNote" style="margin-bottom:12px;"></p>
       <div id="signupsList" class="recent-list"></div>
+    </div>
+
+    <!-- BACKUP PANEL -->
+    <div class="admin-panel" id="backupPanel">
+      <h3 class="admin-subheading">Back up the website</h3>
+      <p class="admin-note" style="margin-bottom:12px;">Downloads one file containing everything on the site: inspirations, prayer points, videos (the links), comments, reactions, sign-ups, requests and more. Keep it somewhere safe, such as your email or Google Drive. <strong>It contains members' personal details, so don't share it.</strong></p>
+      <button type="button" class="btn btn-gold" id="backupBtn">Download full backup</button>
+      <p class="admin-note" id="backupNote"></p>
+      <p class="admin-note" id="backupLast" style="margin-top:12px;"></p>
     </div>
 
   </div>
